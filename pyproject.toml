@@ -1,0 +1,35 @@
+[build-system]
+requires = ["setuptools>=68.0", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "designchor"
+version = "0.1.0"
+description = "Extract DESIGN.md from HTML, images, or URLs — the design system document AI agents read"
+readme = "README.md"
+requires-python = ">=3.10"
+license = "MIT"
+dependencies = [
+    "click>=8.1",
+    "beautifulsoup4>=4.12",
+    "tinycss2>=1.2",
+    "requests>=2.31",
+    "Pillow>=10.0",
+    "Jinja2>=3.1",
+]
+
+[project.optional-dependencies]
+browser = ["playwright>=1.40"]
+dev = ["pytest>=7.0", "ruff>=0.1"]
+
+[project.scripts]
+designchor = "designchor.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["."]
+
+[tool.setuptools.package-data]
+designchor = ["templates/*.j2"]
+
+[tool.ruff]
+line-length = 100

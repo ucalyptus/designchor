@@ -1,0 +1,231 @@
+---
+version: alpha
+name: {{ ds.name }}
+description: "{{ ds.theme_description | replace('"', '\\"') }}"
+---
+
+# {{ ds.name }}
+
+## 1. Visual Theme & Atmosphere
+
+{{ ds.theme_description }}
+
+**Key Characteristics:**
+{% for c in ds.key_characteristics -%}
+- {{ c }}
+{% endfor %}
+{% if ds.extraction_notes -%}
+
+> **Extraction Notes:**
+{% for note in ds.extraction_notes -%}
+> - {{ note }}
+{% endfor %}
+{%- endif %}
+
+## 2. Color Palette & Roles
+
+{% if ds.colors -%}
+| Name | Hex | Role | Context |
+|------|-----|------|---------|
+{% for c in ds.colors -%}
+| **{{ c.name or 'Color' }}** | `{{ c.hex }}` | {{ c.role }} | {{ c.context[:60] }} |
+{% endfor %}
+{%- else -%}
+*No colors extracted. Add colors manually.*
+{%- endif %}
+
+## 3. Typography Rules
+
+### Font Families
+{% if ds.font_families -%}
+{% for f in ds.font_families -%}
+- **{{ f }}**
+{% endfor %}
+{%- else -%}
+*No font families detected. Specify your fonts here.*
+{%- endif %}
+
+### Hierarchy
+
+{% if ds.typography -%}
+| Role | Font | Size | Weight | Line Height | Letter Spacing | Notes |
+|------|------|------|--------|-------------|----------------|-------|
+{% for t in ds.typography -%}
+| {{ t.role }} | {{ t.font_family }} | {{ t.size }} | {{ t.weight }} | {{ t.line_height }} | {{ t.letter_spacing }} | {{ t.notes }} |
+{% endfor %}
+{%- else -%}
+*No typography hierarchy extracted. Define your type scale here.*
+
+| Role | Font | Size | Weight | Line Height | Letter Spacing | Notes |
+|------|------|------|--------|-------------|----------------|-------|
+| Display Hero | | 48px | 700 | 1.1 | -1.5px | |
+| Section Heading | | 32px | 600 | 1.25 | -0.5px | |
+| Body | | 16px | 400 | 1.5 | normal | |
+| Caption | | 12px | 400 | 1.33 | normal | |
+{%- endif %}
+
+## 4. Component Stylings
+
+{% if ds.components -%}
+{% for comp in ds.components -%}
+### {{ comp.kind | title }}{% if comp.variant %} — {{ comp.variant }}{% endif %}
+
+{% for prop, val in comp.properties.items() -%}
+- **{{ prop }}**: `{{ val }}`
+{% endfor %}
+{% endfor %}
+{%- else -%}
+*No components extracted. Define your button, card, input, and navigation styles here.*
+
+### Buttons
+- Background: `TODO`
+- Text: `TODO`
+- Padding: `TODO`
+- Border Radius: `TODO`
+- Hover: `TODO`
+
+### Cards
+- Background: `TODO`
+- Border/Shadow: `TODO`
+- Border Radius: `TODO`
+- Padding: `TODO`
+
+### Inputs
+- Background: `TODO`
+- Border: `TODO`
+- Focus: `TODO`
+- Padding: `TODO`
+{%- endif %}
+
+## 5. Layout Principles
+
+### Spacing Scale
+{% if ds.spacing_scale -%}
+| Value | Pixels | Context |
+|-------|--------|---------|
+{% for s in ds.spacing_scale -%}
+| `{{ s.value }}` | {{ s.px }}px | {{ s.context }} |
+{% endfor %}
+{%- else -%}
+*Define your spacing scale (e.g., 4px, 8px, 16px, 24px, 32px, 48px, 64px).*
+{%- endif %}
+
+{% if ds.max_width -%}
+### Container
+- Max content width: `{{ ds.max_width }}`
+{%- endif %}
+
+{% if ds.grid_type -%}
+- Grid system: {{ ds.grid_type }}
+{%- endif %}
+
+### Whitespace Philosophy
+*Describe the whitespace strategy — generous or compact? What rhythm do sections follow?*
+
+## 6. Depth & Elevation
+
+{% if ds.shadows -%}
+| Level | Shadow | Use |
+|-------|--------|-----|
+{% for s in ds.shadows -%}
+| {{ s.level | title }} | `{{ s.value[:100] }}` | {{ s.use }} |
+{% endfor %}
+{%- else -%}
+*No shadows extracted. Define your elevation system here.*
+
+| Level | Shadow | Use |
+|-------|--------|-----|
+| Flat | none | Background, text blocks |
+| Subtle | `0 1px 2px rgba(0,0,0,0.05)` | Cards, containers |
+| Elevated | `0 4px 12px rgba(0,0,0,0.1)` | Modals, dropdowns |
+{%- endif %}
+
+### Border Radius Scale
+{% if ds.radii -%}
+| Value | Category | Use |
+|-------|----------|-----|
+{% for r in ds.radii -%}
+| `{{ r.value }}` | {{ r.use | title }} | |
+{% endfor %}
+{%- else -%}
+*Define your border-radius scale.*
+{%- endif %}
+
+## 7. Do's and Don'ts
+
+### Do
+{% if ds.dos -%}
+{% for d in ds.dos -%}
+- {{ d }}
+{% endfor %}
+{%- else -%}
+- *Add design guidelines here*
+{%- endif %}
+
+### Don't
+{% if ds.donts -%}
+{% for d in ds.donts -%}
+- {{ d }}
+{% endfor %}
+{%- else -%}
+- *Add anti-patterns here*
+{%- endif %}
+
+## 8. Responsive Behavior
+
+### Breakpoints
+{% if ds.breakpoints -%}
+| Query | Value |
+|-------|-------|
+{% for query, val in ds.breakpoints.items() -%}
+| `{{ query }}` | {{ val }} |
+{% endfor %}
+{%- else -%}
+| Name | Width | Key Changes |
+|------|-------|-------------|
+| Mobile | <640px | Single column, stacked layout |
+| Tablet | 640–1024px | 2-column grids |
+| Desktop | >1024px | Full layout |
+{%- endif %}
+
+### Touch Targets
+{% if ds.touch_targets -%}
+{% for t in ds.touch_targets -%}
+- {{ t }}
+{% endfor %}
+{%- else -%}
+- Minimum 44×44px touch targets on mobile
+- Adequate spacing between interactive elements
+{%- endif %}
+
+## 9. Agent Prompt Guide
+
+### Quick Color Reference
+{% if ds.quick_colors -%}
+{% for role, hex in ds.quick_colors.items() -%}
+- {{ role }}: `{{ hex }}`
+{% endfor %}
+{%- else -%}
+- Primary CTA: `TODO`
+- Background: `TODO`
+- Text: `TODO`
+- Accent: `TODO`
+{%- endif %}
+
+### Example Component Prompts
+{% if ds.example_prompts -%}
+{% for prompt in ds.example_prompts -%}
+- {{ prompt }}
+{% endfor %}
+{%- else -%}
+- "Create a hero section with [background] background. Headline in [font], color [text color]."
+- "Design a card with [shadow]. Background [bg], text [text color], radius [radius]."
+{%- endif %}
+
+### Iteration Guide
+1. Start with the color palette — background, text, and accent define the mood
+2. Apply the typography hierarchy — size and weight create structure
+3. Use the component specs for buttons, cards, and inputs
+4. Follow the spacing scale for consistent rhythm
+5. Apply the shadow/depth system for elevation
+6. Validate against the Do's and Don'ts

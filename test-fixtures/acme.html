@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Acme Corp</title>
+<style>
+  :root {
+    --primary: #2563eb;
+    --bg: #ffffff;
+    --text: #1a1a2e;
+    --gray: #6b7280;
+    --border: #e5e7eb;
+    --accent: #10b981;
+    --surface: #f9fafb;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+    font-size: 16px;
+    line-height: 1.6;
+    color: #1a1a2e;
+    background-color: #ffffff;
+  }
+
+  h1 {
+    font-size: 48px;
+    font-weight: 700;
+    line-height: 1.1;
+    letter-spacing: -1.5px;
+    color: #1a1a2e;
+  }
+
+  h2 {
+    font-size: 32px;
+    font-weight: 600;
+    line-height: 1.25;
+    letter-spacing: -0.5px;
+    color: #1a1a2e;
+  }
+
+  h3 {
+    font-size: 24px;
+    font-weight: 600;
+    line-height: 1.33;
+    color: #1a1a2e;
+  }
+
+  p {
+    font-size: 18px;
+    font-weight: 400;
+    line-height: 1.7;
+    color: #6b7280;
+  }
+
+  small {
+    font-size: 12px;
+    font-weight: 400;
+    line-height: 1.33;
+    color: #6b7280;
+  }
+
+  a {
+    color: #2563eb;
+    text-decoration: underline;
+    font-weight: 500;
+  }
+
+  code {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 14px;
+    background-color: #f9fafb;
+    padding: 2px 6px;
+    border-radius: 4px;
+  }
+
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    padding: 10px 20px;
+    font-size: 14px;
+    font-weight: 500;
+    border-radius: 8px;
+    border: none;
+    cursor: pointer;
+  }
+
+  .btn-primary {
+    background-color: #2563eb;
+    color: #ffffff;
+    box-shadow: 0 1px 2px rgba(0,0,0,0.05);
+  }
+
+  .btn-primary:hover {
+    background-color: #1d4ed8;
+  }
+
+  .btn-secondary {
+    background-color: #ffffff;
+    color: #1a1a2e;
+    border: 1px solid #e5e7eb;
+    box-shadow: 0 1px 2px rgba(0,0,0,0.05);
+  }
+
+  .card {
+    background: #ffffff;
+    border: 1px solid #e5e7eb;
+    border-radius: 12px;
+    padding: 24px;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.04), 0 4px 8px rgba(0,0,0,0.04);
+  }
+
+  .card:hover {
+    box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+  }
+
+  input, textarea {
+    font-family: 'Inter', sans-serif;
+    font-size: 14px;
+    padding: 8px 12px;
+    border: 1px solid #e5e7eb;
+    border-radius: 6px;
+    background-color: #ffffff;
+    color: #1a1a2e;
+  }
+
+  input:focus {
+    outline: 2px solid #2563eb;
+    outline-offset: 1px;
+    border-color: #2563eb;
+  }
+
+  nav {
+    display: flex;
+    align-items: center;
+    padding: 16px 32px;
+    background-color: #ffffff;
+    border-bottom: 1px solid #e5e7eb;
+  }
+
+  nav a {
+    font-size: 14px;
+    font-weight: 500;
+    color: #6b7280;
+    text-decoration: none;
+    margin-right: 24px;
+  }
+
+  .badge {
+    display: inline-flex;
+    padding: 2px 8px;
+    font-size: 12px;
+    font-weight: 500;
+    border-radius: 9999px;
+    background-color: #ecfdf5;
+    color: #10b981;
+  }
+
+  .container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 24px;
+  }
+
+  .hero {
+    padding: 80px 0;
+    text-align: center;
+  }
+
+  .section {
+    padding: 64px 0;
+  }
+
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 24px;
+  }
+
+  @media (max-width: 768px) {
+    .grid { grid-template-columns: 1fr; }
+    h1 { font-size: 36px; }
+    .hero { padding: 48px 0; }
+  }
+
+  @media (max-width: 480px) {
+    h1 { font-size: 28px; }
+    .container { padding: 0 16px; }
+  }
+</style>
+</head>
+<body>
+  <nav>
+    <a href="/" style="font-weight: 700; color: #1a1a2e; font-size: 18px;">Acme</a>
+    <a href="/features">Features</a>
+    <a href="/pricing">Pricing</a>
+    <a href="/docs">Docs</a>
+    <button class="btn btn-primary">Get Started</button>
+  </nav>
+
+  <div class="container">
+    <div class="hero">
+      <span class="badge">New Release</span>
+      <h1>Build faster with Acme</h1>
+      <p>The developer platform that gets out of your way.</p>
+      <button class="btn btn-primary">Start Building</button>
+      <button class="btn btn-secondary">View Docs</button>
+    </div>
+
+    <div class="section">
+      <h2>Features</h2>
+      <div class="grid">
+        <div class="card">
+          <h3>Lightning Fast</h3>
+          <p>Deploy in seconds, not minutes.</p>
+        </div>
+        <div class="card">
+          <h3>Developer First</h3>
+          <p>Built for engineers. <code>npm deploy</code> and you're live.</p>
+        </div>
+        <div class="card">
+          <h3>Scale Automatically</h3>
+          <p>From zero to millions.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</body>
+</html>
